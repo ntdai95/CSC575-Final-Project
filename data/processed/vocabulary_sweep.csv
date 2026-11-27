@@ -1,0 +1,19 @@
+split,tags,model,cut,micro_f1,macro_f1,smallest_support
+random,20,naive bayes,0.1,0.313,0.152,1509
+random,20,logistic,0.15,0.359,0.308,1509
+random,20,svm,-0.5,0.321,0.295,1509
+random,50,naive bayes,0.05,0.273,0.084,641
+random,50,logistic,0.15,0.32,0.169,641
+random,50,svm,-0.5,0.285,0.209,641
+random,100,naive bayes,0.05,0.253,0.045,238
+random,100,logistic,0.15,0.298,0.103,238
+random,100,svm,-0.5,0.268,0.155,238
+artist,20,naive bayes,0.1,0.311,0.143,1509
+artist,20,logistic,0.15,0.351,0.287,1509
+artist,20,svm,-0.5,0.301,0.268,1509
+artist,50,naive bayes,0.05,0.267,0.079,641
+artist,50,logistic,0.15,0.309,0.149,641
+artist,50,svm,-0.5,0.262,0.176,641
+artist,100,naive bayes,0.05,0.248,0.04,238
+artist,100,logistic,0.15,0.287,0.087,238
+artist,100,svm,-0.5,0.244,0.12,238
