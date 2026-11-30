@@ -1,0 +1,501 @@
+tag,rank,term,weight,artist_name
+rock,1,well,3.875,False
+rock,2,at all,2.356,False
+rock,3,monkey,2.256,False
+rock,4,all right,2.169,False
+rock,5,guitar,2.08,False
+rock,6,gun,2.0,False
+rock,7,down on,1.926,False
+rock,8,stay with,1.921,False
+rock,9,everyone,1.908,False
+rock,10,we all,1.908,False
+pop,1,cause,4.22,False
+pop,2,love,3.217,False
+pop,3,cos,2.94,False
+pop,4,christmas,2.857,False
+pop,5,heart,2.807,False
+pop,6,ooh,2.275,False
+pop,7,boy,2.259,False
+pop,8,oh,2.211,False
+pop,9,tonight,2.089,False
+pop,10,ll be,2.001,False
+indie,1,oh,2.362,False
+indie,2,heavy,2.121,False
+indie,3,this town,2.053,False
+indie,4,up to,1.923,False
+indie,5,all day,1.832,False
+indie,6,everyone,1.815,False
+indie,7,re just,1.778,False
+indie,8,quiet,1.772,False
+indie,9,things,1.748,False
+indie,10,off,1.742,False
+alternative,1,well,2.513,False
+alternative,2,yr,1.813,False
+alternative,3,animal,1.788,False
+alternative,4,satellite,1.778,False
+alternative,5,we know,1.677,False
+alternative,6,this town,1.676,False
+alternative,7,not to,1.641,False
+alternative,8,everyone,1.626,False
+alternative,9,off,1.623,False
+alternative,10,me go,1.6,False
+female vocalists,1,my man,3.972,False
+female vocalists,2,love,2.372,False
+female vocalists,3,him,2.056,False
+female vocalists,4,baby,1.969,False
+female vocalists,5,he,1.96,False
+female vocalists,6,boy,1.948,False
+female vocalists,7,yeah yeah,1.849,False
+female vocalists,8,got you,1.836,False
+female vocalists,9,not,1.745,False
+female vocalists,10,knew,1.722,False
+electronic,1,party,1.928,False
+electronic,2,space,1.854,False
+electronic,3,you take,1.832,False
+electronic,4,is in,1.756,False
+electronic,5,what we,1.724,False
+electronic,6,click,1.636,False
+electronic,7,hands up,1.615,False
+electronic,8,it back,1.611,False
+electronic,9,blow,1.549,False
+electronic,10,away away,1.548,False
+indie rock,1,everyone,2.455,False
+indie rock,2,out,2.454,False
+indie rock,3,off,2.293,False
+indie rock,4,all day,2.117,False
+indie rock,5,what did,1.894,False
+indie rock,6,but you,1.782,False
+indie rock,7,and you,1.748,False
+indie rock,8,well,1.708,False
+indie rock,9,said,1.702,False
+indie rock,10,awful,1.693,False
+alternative rock,1,everyone,2.647,False
+alternative rock,2,yourself,2.232,False
+alternative rock,3,and we,2.052,False
+alternative rock,4,well,2.008,False
+alternative rock,5,gun,1.811,False
+alternative rock,6,alive,1.797,False
+alternative rock,7,me out,1.783,False
+alternative rock,8,it all,1.748,False
+alternative rock,9,ll,1.746,False
+alternative rock,10,is love,1.614,False
+metal,1,hell,3.975,False
+metal,2,death,3.517,False
+metal,3,hate,3.103,False
+metal,4,fuck,2.891,False
+metal,5,metal,2.859,False
+metal,6,inside,2.772,False
+metal,7,dead,2.767,False
+metal,8,sacrifice,2.708,False
+metal,9,life,2.682,False
+metal,10,kill,2.562,False
+soul,1,baby,4.709,False
+soul,2,love,4.451,False
+soul,3,ooh,3.349,False
+soul,4,ain,3.222,False
+soul,5,lovin,2.553,False
+soul,6,yes,2.435,False
+soul,7,bout,2.367,False
+soul,8,got to,2.313,False
+soul,9,yeah,2.294,False
+soul,10,chorus,2.272,False
+singer-songwriter,1,and the,3.428,False
+singer-songwriter,2,well,2.271,False
+singer-songwriter,3,old,2.21,False
+singer-songwriter,4,some,2.153,False
+singer-songwriter,5,someone,1.891,False
+singer-songwriter,6,lover,1.865,False
+singer-songwriter,7,said,1.858,False
+singer-songwriter,8,child,1.833,False
+singer-songwriter,9,was,1.819,False
+singer-songwriter,10,if,1.808,False
+british,1,cos,6.021,False
+british,2,but it,2.38,False
+british,3,london,2.377,False
+british,4,cause,2.234,False
+british,5,oh,2.106,False
+british,6,it in,1.977,False
+british,7,but you,1.926,False
+british,8,round,1.796,False
+british,9,re the,1.686,False
+british,10,love,1.673,False
+80s,1,love,2.676,False
+80s,2,tonight,2.542,False
+80s,3,got to,2.25,False
+80s,4,ooh,2.066,False
+80s,5,promises,2.041,False
+80s,6,fun,2.036,False
+80s,7,of love,2.032,False
+80s,8,heart,1.981,False
+80s,9,heat,1.938,False
+80s,10,street,1.933,False
+folk,1,and the,3.487,False
+folk,2,old,3.066,False
+folk,3,well,2.751,False
+folk,4,in the,2.39,False
+folk,5,oh,2.091,False
+folk,6,sing,2.06,False
+folk,7,and ll,2.046,False
+folk,8,morning,1.976,False
+folk,9,hair,1.909,False
+folk,10,both,1.861,False
+classic rock,1,well,4.153,False
+classic rock,2,yes,3.576,False
+classic rock,3,all right,2.966,False
+classic rock,4,got to,2.912,False
+classic rock,5,honey,2.786,False
+classic rock,6,woman,2.616,False
+classic rock,7,roll,2.574,False
+classic rock,8,man,2.475,False
+classic rock,9,magic,2.315,False
+classic rock,10,you better,2.29,False
+dance,1,boy,3.56,False
+dance,2,dance,2.829,False
+dance,3,love,2.761,False
+dance,4,sexy,2.671,False
+dance,5,beat,2.648,False
+dance,6,disco,2.529,False
+dance,7,the beat,2.397,False
+dance,8,tonight,2.38,False
+dance,9,move,2.343,False
+dance,10,party,2.301,False
+hip-hop,1,shit,6.314,False
+hip-hop,2,fuck,5.674,False
+hip-hop,3,yo,5.21,False
+hip-hop,4,niggas,4.812,False
+hip-hop,5,nigga,4.812,False
+hip-hop,6,bitch,4.797,False
+hip-hop,7,like,4.708,False
+hip-hop,8,ain,4.544,False
+hip-hop,9,gon,4.399,False
+hip-hop,10,em,3.834,False
+indie pop,1,oh,2.831,False
+indie pop,2,stay,1.993,False
+indie pop,3,feel it,1.973,False
+indie pop,4,hard,1.814,False
+indie pop,5,call,1.794,False
+indie pop,6,coming back,1.782,False
+indie pop,7,how,1.704,False
+indie pop,8,hard to,1.7,False
+indie pop,9,still,1.604,False
+indie pop,10,feels,1.523,False
+rnb,1,ain,4.527,False
+rnb,2,girl,4.135,False
+rnb,3,baby,3.903,False
+rnb,4,cause,3.333,False
+rnb,5,boy,3.158,False
+rnb,6,gon,3.108,False
+rnb,7,uh,3.107,False
+rnb,8,ya,2.911,False
+rnb,9,love,2.865,False
+rnb,10,ooh,2.758,False
+rap,1,shit,6.08,False
+rap,2,fuck,5.795,False
+rap,3,nigga,5.322,False
+rap,4,bitch,5.226,False
+rap,5,niggas,5.188,False
+rap,6,ain,4.836,False
+rap,7,yo,4.627,False
+rap,8,like,4.6,False
+rap,9,gon,4.411,False
+rap,10,em,3.72,False
+hard rock,1,yeah,3.42,False
+hard rock,2,rock,3.196,False
+hard rock,3,hell,2.693,False
+hard rock,4,another,2.427,False
+hard rock,5,alive,2.306,False
+hard rock,6,devil,2.255,False
+hard rock,7,oh yeah,2.138,False
+hard rock,8,insane,2.109,False
+hard rock,9,again,2.094,False
+hard rock,10,comin,2.041,False
+90s,1,she,2.317,False
+90s,2,yeah,2.247,False
+90s,3,the sun,1.861,False
+90s,4,big,1.772,False
+90s,5,man,1.771,False
+90s,6,no no,1.714,False
+90s,7,baby,1.656,False
+90s,8,got to,1.642,False
+90s,9,it on,1.582,False
+90s,10,always,1.579,False
+punk,1,fun,2.493,False
+punk,2,sick,2.418,False
+punk,3,punk,2.383,False
+punk,4,well,2.364,False
+punk,5,california,2.04,False
+punk,6,baby baby,1.873,False
+punk,7,hate,1.849,False
+punk,8,punk rock,1.848,False
+punk,9,mom,1.781,False
+punk,10,an,1.771,False
+70s,1,woman,3.007,False
+70s,2,yes,2.689,False
+70s,3,love,2.614,False
+70s,4,got to,2.602,False
+70s,5,well,2.246,False
+70s,6,sweet,2.136,False
+70s,7,ooh,2.133,False
+70s,8,people,2.129,False
+70s,9,rock,1.95,False
+70s,10,ah,1.927,False
+experimental,1,off,2.394,False
+experimental,2,in the,2.029,False
+experimental,3,like,1.88,False
+experimental,4,them,1.758,False
+experimental,5,feel it,1.701,False
+experimental,6,out,1.546,False
+experimental,7,sound,1.505,False
+experimental,8,speak,1.475,False
+experimental,9,let it,1.466,False
+experimental,10,body,1.464,False
+post-hardcore,1,this,5.717,False
+post-hardcore,2,never,3.152,False
+post-hardcore,3,sick,3.004,False
+post-hardcore,4,ve,2.815,False
+post-hardcore,5,lungs,2.629,False
+post-hardcore,6,myself,2.536,False
+post-hardcore,7,won,2.192,False
+post-hardcore,8,left,2.18,False
+post-hardcore,9,ll,2.176,False
+post-hardcore,10,our,2.146,False
+new wave,1,touch,1.928,False
+new wave,2,promises,1.785,False
+new wave,3,walking,1.761,False
+new wave,4,tears,1.701,False
+new wave,5,radio,1.622,False
+new wave,6,telephone,1.538,False
+new wave,7,of love,1.495,False
+new wave,8,an,1.482,False
+new wave,9,pleasure,1.479,False
+new wave,10,know what,1.467,False
+synthpop,1,touch,1.781,False
+synthpop,2,tonight,1.675,False
+synthpop,3,secret,1.601,False
+synthpop,4,forget,1.483,False
+synthpop,5,couldn,1.414,False
+synthpop,6,me up,1.393,False
+synthpop,7,feeling,1.377,False
+synthpop,8,my little,1.288,False
+synthpop,9,wouldn,1.26,False
+synthpop,10,we can,1.254,False
+acoustic,1,and the,2.082,False
+acoustic,2,well,1.973,False
+acoustic,3,sing,1.839,False
+acoustic,4,on my,1.818,False
+acoustic,5,tree,1.706,False
+acoustic,6,on to,1.7,False
+acoustic,7,ll,1.675,False
+acoustic,8,home,1.67,False
+acoustic,9,water,1.657,False
+acoustic,10,both,1.602,False
+emo,1,out,3.137,False
+emo,2,ll,2.839,False
+emo,3,back,2.709,False
+emo,4,this,2.643,False
+emo,5,sleep,2.276,False
+emo,6,die,2.215,False
+emo,7,up,2.181,False
+emo,8,fuck,2.133,False
+emo,9,alone,2.119,False
+emo,10,swear,2.091,False
+progressive rock,1,vocals,4.038,False
+progressive rock,2,day,2.196,False
+progressive rock,3,while,2.044,False
+progressive rock,4,there,2.0,False
+progressive rock,5,his,1.93,False
+progressive rock,6,moment,1.867,False
+progressive rock,7,dreams,1.858,False
+progressive rock,8,by the,1.818,False
+progressive rock,9,by,1.813,False
+progressive rock,10,guitar,1.681,False
+hardcore,1,fucking,4.117,False
+hardcore,2,this,3.778,False
+hardcore,3,our,2.734,False
+hardcore,4,this is,2.684,False
+hardcore,5,ve,2.457,False
+hardcore,6,bleed,2.305,False
+hardcore,7,sick,2.228,False
+hardcore,8,we,2.02,False
+hardcore,9,death,1.992,False
+hardcore,10,broken,1.911,False
+metalcore,1,fucking,5.392,False
+metalcore,2,this,4.682,False
+metalcore,3,ve,4.14,False
+metalcore,4,everything,2.714,False
+metalcore,5,fuck,2.692,False
+metalcore,6,hell,2.679,False
+metalcore,7,never,2.531,False
+metalcore,8,this is,2.526,False
+metalcore,9,will,2.473,False
+metalcore,10,what,2.414,False
+post-punk,1,an,1.715,False
+post-punk,2,window,1.583,False
+post-punk,3,and it,1.568,False
+post-punk,4,hand,1.484,False
+post-punk,5,things,1.452,False
+post-punk,6,useless,1.38,False
+post-punk,7,strange,1.338,False
+post-punk,8,for her,1.297,False
+post-punk,9,sense,1.28,False
+post-punk,10,waiting for,1.276,False
+pop punk,1,this,3.225,False
+pop punk,2,everything,3.055,False
+pop punk,3,ll,3.025,False
+pop punk,4,just,2.954,False
+pop punk,5,cause,2.781,False
+pop punk,6,whoa,2.524,False
+pop punk,7,oh oh,2.206,False
+pop punk,8,up,2.036,False
+pop punk,9,off,2.003,False
+pop punk,10,re,1.924,False
+60s,1,well,2.831,False
+60s,2,yes,2.698,False
+60s,3,baby,2.611,False
+60s,4,her,2.491,False
+60s,5,man,2.408,False
+60s,6,woman,2.359,False
+60s,7,honey,2.217,False
+60s,8,yellow,2.061,False
+60s,9,no no,1.931,False
+60s,10,cry,1.819,False
+heavy metal,1,hell,4.729,False
+heavy metal,2,metal,4.648,False
+heavy metal,3,life,3.547,False
+heavy metal,4,no,3.482,False
+heavy metal,5,die,3.31,False
+heavy metal,6,fire,3.244,False
+heavy metal,7,rock,3.002,False
+heavy metal,8,fear,2.895,False
+heavy metal,9,of the,2.875,False
+heavy metal,10,fight,2.852,False
+punk rock,1,well,2.421,False
+punk rock,2,sick,2.272,False
+punk rock,3,california,1.913,False
+punk rock,4,punk,1.906,False
+punk rock,5,society,1.89,False
+punk rock,6,fun,1.865,False
+punk rock,7,rock,1.692,False
+punk rock,8,an,1.643,False
+punk rock,9,kids,1.637,False
+punk rock,10,family,1.599,False
+death metal,1,pain,4.102,False
+death metal,2,life,3.529,False
+death metal,3,dead,3.505,False
+death metal,4,flesh,3.133,False
+death metal,5,within,2.894,False
+death metal,6,blood,2.84,False
+death metal,7,die,2.736,False
+death metal,8,death,2.726,False
+death metal,9,soul,2.697,False
+death metal,10,god,2.625,False
+country,1,ain,4.399,False
+country,2,little,3.869,False
+country,3,old,3.107,False
+country,4,country,2.859,False
+country,5,whiskey,2.769,False
+country,6,nothin,2.734,False
+country,7,town,2.731,False
+country,8,good,2.68,False
+country,9,road,2.348,False
+country,10,kiss,2.232,False
+dream pop,1,know,1.954,False
+dream pop,2,fine,1.876,False
+dream pop,3,dream,1.82,False
+dream pop,4,feeling,1.635,False
+dream pop,5,saw,1.419,False
+dream pop,6,want to,1.371,False
+dream pop,7,inside,1.359,False
+dream pop,8,follow,1.352,False
+dream pop,9,sleep,1.349,False
+dream pop,10,summer,1.343,False
+jazz,1,when,2.71,False
+jazz,2,my heart,2.669,False
+jazz,3,love,2.648,False
+jazz,4,blue,2.555,False
+jazz,5,heart,2.361,False
+jazz,6,thrill,2.357,False
+jazz,7,spring,2.265,False
+jazz,8,kiss,2.15,False
+jazz,9,wonderful,2.099,False
+jazz,10,smile,2.068,False
+cover,1,round,1.975,False
+cover,2,wonderful,1.909,False
+cover,3,love,1.721,False
+cover,4,baby,1.608,False
+cover,5,what want,1.537,False
+cover,6,come on,1.499,False
+cover,7,rule,1.466,False
+cover,8,stand,1.456,False
+cover,9,by me,1.455,False
+cover,10,no no,1.45,False
+psychedelic,1,freedom,2.105,False
+psychedelic,2,mind,1.94,False
+psychedelic,3,green,1.713,False
+psychedelic,4,free,1.533,False
+psychedelic,5,babe,1.455,False
+psychedelic,6,do you,1.381,False
+psychedelic,7,time,1.379,False
+psychedelic,8,much,1.361,False
+psychedelic,9,inside,1.35,False
+psychedelic,10,water,1.339,False
+pop rock,1,cause,4.323,False
+pop rock,2,of you,2.18,False
+pop rock,3,yeah,2.176,False
+pop rock,4,oh,1.738,False
+pop rock,5,wanna,1.734,False
+pop rock,6,back,1.684,False
+pop rock,7,re,1.616,False
+pop rock,8,goodbye,1.602,False
+pop rock,9,breathe,1.538,False
+pop rock,10,go,1.467,False
+lo-fi,1,dreamin,0.005,False
+lo-fi,2,foggy,0.005,False
+lo-fi,3,dad,0.004,False
+lo-fi,4,alone again,0.004,False
+lo-fi,5,vacation,0.004,False
+lo-fi,6,choked,0.003,False
+lo-fi,7,sleepy,0.003,False
+lo-fi,8,im,0.003,False
+lo-fi,9,bark,0.003,False
+lo-fi,10,be sad,0.003,False
+fip,1,my love,1.81,False
+fip,2,day,1.809,False
+fip,3,blue,1.682,False
+fip,4,got to,1.612,False
+fip,5,well,1.563,False
+fip,6,old,1.496,False
+fip,7,feel feel,1.451,False
+fip,8,good,1.355,False
+fip,9,well well,1.293,False
+fip,10,jungle,1.291,False
+funk,1,funk,3.637,False
+funk,2,baby,3.406,False
+funk,3,got to,2.652,False
+funk,4,groove,2.632,False
+funk,5,good,2.624,False
+funk,6,get,2.476,False
+funk,7,funky,2.465,False
+funk,8,love,2.337,False
+funk,9,got,2.331,False
+funk,10,woman,2.125,False
+shoegaze,1,away,2.556,False
+shoegaze,2,she,2.44,False
+shoegaze,3,want to,2.356,False
+shoegaze,4,want,2.28,False
+shoegaze,5,around,1.937,False
+shoegaze,6,see,1.891,False
+shoegaze,7,can see,1.523,False
+shoegaze,8,way,1.465,False
+shoegaze,9,outside,1.438,False
+shoegaze,10,eyes,1.414,False
+progressive metal,1,this,3.313,False
+progressive metal,2,inside,3.041,False
+progressive metal,3,from,2.862,False
+progressive metal,4,within,2.805,False
+progressive metal,5,life,2.483,False
+progressive metal,6,through,2.379,False
+progressive metal,7,by,2.367,False
+progressive metal,8,soul,2.337,False
+progressive metal,9,away,2.328,False
+progressive metal,10,into,2.143,False
