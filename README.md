@@ -1,10 +1,10 @@
-# Lyrics-Based Auto-Tagging (CSC 575, DP1_A)
+# Predicting Social Tags from Song Lyrics (CSC 575, DP1_A)
 
 Predicting the tags a listener would attach to a song from its lyrics alone.
 
 ## Project Design Specification
 
-- Project Title: Lyrics-based auto-tagging of music
+- Project Title: Predicting Social Tags from Song Lyrics
 - Default Project: DP1_A
 - Tools: Python, Jupyter Notebook, NumPy, pandas, matplotlib, scikit-learn, NLTK
 - Datasets: Music4All-EN [2], the English lyrics subset of Music4All, from
