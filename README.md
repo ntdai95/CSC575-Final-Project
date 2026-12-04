@@ -92,6 +92,44 @@ above and the presentation are shared. Stretch items if the schedule holds: clas
 a sentence-embedding comparison, and words-per-minute from the `duration_ms` field. The subset
 ships no audio, so spectrogram work is out of scope.
 
+### Installing and Running
+
+Python 3.11, which is what the notebooks were run under. From the repo root:
+
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+
+On macOS or Linux the second line is `source .venv/bin/activate`.
+
+Then unzip Music4All-EN so that `music4all-en/lyrics` and the five CSVs sit at the repo
+root. The subset is not in version control, since it is 84,103 songs.
+
+The three notebooks run top to bottom and have to run in order, because objective 1
+writes the splits and the tag vocabulary that the other two read out of `data/processed`.
+Every table they produce is already committed, so the figures in the report can be
+checked without running anything.
+
+### Demo
+
+`demo/app.py` is a small Streamlit front end for the presentation, not one of the
+indicators above. It takes the lyrics of a song and shows the five tags the model scores
+highest, next to the tags the song actually carries. The examples it offers come from the
+test split, so nothing it is asked about was trained on.
+
+It reads the cleaning functions straight out of `Objective_3_Tan_Dai_Ngo.ipynb` and the
+settings out of the tables in `data/processed`, so the demo cannot drift away from the
+work it shows. Nothing in it writes to `data/processed` or to the notebooks.
+
+    python demo/tagger.py
+    streamlit run demo/app.py --server.address 127.0.0.1
+
+The first command fits the fifty classifiers once and caches them in `demo/model.joblib`,
+which is not worth committing. Give it about twenty minutes, since it reads all 57,966
+training songs off disk, and do it well before you need it. The second opens the page. It
+scores the five tags rather than applying a cut because macro F1 is 0.233 with a tuned
+cut per tag, so a hard threshold prints very little.
+
 ### References
 
 [1] X. Hu and J. S. Downie, "When lyrics outperform audio for music mood classification: a feature analysis," ISMIR, Utrecht, 2010, pp. 619-624.
