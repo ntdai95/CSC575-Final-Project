@@ -4,14 +4,6 @@ import numpy as np
 import pandas as pd
 
 
-TAG_CATEGORIES = {
-    "60s": "era", "70s": "era", "80s": "era", "90s": "era",
-    "british": "place",
-    "female vocalists": "performer", "singer-songwriter": "performer",
-    "acoustic": "sound/mood", "lo-fi": "sound/mood",
-    "cover": "non-musical", "fip": "non-musical",
-}
-
 CATEGORY_COLORS = {
     "genre": "#1f77b4",
     "era": "#ff7f0e",
@@ -19,11 +11,13 @@ CATEGORY_COLORS = {
     "performer": "#9467bd",
     "sound/mood": "#d62728",
     "non-musical": "#7f7f7f",
+    "theme": "#8c564b",
 }
 
 
-def assign_category(tag_name):
-    return TAG_CATEGORIES.get(tag_name, "genre")
+def load_rubric(repo_root):
+    rubric = pd.read_csv(repo_root / "results" / "category_rubric.csv")
+    return dict(zip(rubric["tag"], rubric["category"]))
 
 
 def main():
@@ -33,6 +27,7 @@ def main():
     figures_dir = repo_root / "figs"
     figures_dir.mkdir(parents=True, exist_ok=True)
 
+    rubric = load_rubric(repo_root)
     category_rows = []
     artist_merged = None
 
@@ -47,7 +42,8 @@ def main():
             how="inner",
         ).rename(columns={"f1_tuned": "lyrics_f1", "f1": "audio_f1"})
 
-        merged["category"] = merged["tag"].apply(assign_category)
+        merged["category"] = merged["tag"].map(rubric)
+        assert merged["category"].notna().all(), "tag missing from results/category_rubric.csv"
         merged["prevalence"] = merged["support"] / valid_size
         merged.to_csv(audio_dir / f"compare_tuned_n50_{split_name}.csv", index=False)
 
