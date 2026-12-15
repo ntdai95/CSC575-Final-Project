@@ -1,0 +1,101 @@
+tag,category,family,rank,in_n50
+rock,genre,rock,1,True
+pop,genre,pop/synth,2,True
+indie,genre,indie/alternative,3,True
+alternative,genre,indie/alternative,4,True
+female vocalists,performer,,5,True
+electronic,genre,electronic/dance,6,True
+indie rock,genre,indie/alternative,7,True
+alternative rock,genre,indie/alternative,8,True
+metal,genre,metal,9,True
+soul,genre,hip-hop/rnb/soul,10,True
+singer-songwriter,performer,,11,True
+british,place,,12,True
+80s,era,,13,True
+folk,genre,roots/jazz/funk,14,True
+classic rock,genre,rock,15,True
+dance,genre,electronic/dance,16,True
+hip-hop,genre,hip-hop/rnb/soul,17,True
+indie pop,genre,indie/alternative,18,True
+rnb,genre,hip-hop/rnb/soul,19,True
+rap,genre,hip-hop/rnb/soul,20,True
+hard rock,genre,rock,21,True
+90s,era,,22,True
+punk,genre,punk/hardcore,23,True
+70s,era,,24,True
+experimental,genre,other,25,True
+post-hardcore,genre,punk/hardcore,26,True
+new wave,genre,pop/synth,27,True
+synthpop,genre,pop/synth,28,True
+acoustic,sound/mood,,29,True
+emo,genre,punk/hardcore,30,True
+progressive rock,genre,rock,31,True
+hardcore,genre,punk/hardcore,32,True
+metalcore,genre,metal,33,True
+post-punk,genre,punk/hardcore,34,True
+pop punk,genre,punk/hardcore,35,True
+60s,era,,36,True
+heavy metal,genre,metal,37,True
+punk rock,genre,punk/hardcore,38,True
+death metal,genre,metal,39,True
+country,genre,roots/jazz/funk,40,True
+dream pop,genre,indie/alternative,41,True
+jazz,genre,roots/jazz/funk,42,True
+cover,non-musical,,43,True
+psychedelic,genre,rock,44,True
+pop rock,genre,rock,45,True
+lo-fi,sound/mood,,46,True
+fip,non-musical,,47,True
+funk,genre,roots/jazz/funk,48,True
+shoegaze,genre,indie/alternative,49,True
+progressive metal,genre,metal,50,True
+2018,era,,51,False
+blues,genre,roots/jazz/funk,52,False
+britpop,genre,indie/alternative,53,False
+ambient,genre,electronic/dance,54,False
+soundtrack,non-musical,,55,False
+american,place,,56,False
+love,theme,,57,False
+electropop,genre,pop/synth,58,False
+thrash metal,genre,metal,59,False
+chillout,sound/mood,,60,False
+oldies,era,,61,False
+alternative metal,genre,metal,62,False
+melodic death metal,genre,metal,63,False
+screamo,genre,punk/hardcore,64,False
+grunge,genre,rock,65,False
+industrial,genre,electronic/dance,66,False
+psychedelic rock,genre,rock,67,False
+australian,place,,68,False
+2017,era,,69,False
+gothic metal,genre,metal,70,False
+house,genre,electronic/dance,71,False
+symphonic metal,genre,metal,72,False
+black metal,genre,metal,73,False
+canadian,place,,74,False
+doom metal,genre,metal,75,False
+disco,genre,electronic/dance,76,False
+swedish,place,,77,False
+garage rock,genre,rock,78,False
+trip-hop,genre,electronic/dance,79,False
+mellow,sound/mood,,80,False
+blues rock,genre,rock,81,False
+power metal,genre,metal,82,False
+trap,genre,hip-hop/rnb/soul,83,False
+piano,sound/mood,,84,False
+male vocalists,performer,,85,False
+female fronted metal,performer,,86,False
+reggae,genre,roots/jazz/funk,87,False
+2019,era,,88,False
+nu metal,genre,metal,89,False
+folk rock,genre,rock,90,False
+indie folk,genre,indie/alternative,91,False
+2015,era,,92,False
+downtempo,genre,electronic/dance,93,False
+electro,genre,electronic/dance,94,False
+10s,era,,95,False
+ballad,sound/mood,,96,False
+irish,place,,97,False
+2014,era,,98,False
+female vocalist,performer,,99,False
+2016,era,,100,False

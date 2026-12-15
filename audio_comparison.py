@@ -1,0 +1,218 @@
+from pathlib import Path
+import sys
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from evaluation import per_tag_report, save_report, ci_widening
+
+
+NUMERIC_DESCRIPTORS = ["danceability", "energy", "mode", "valence", "tempo"]
+CATEGORICAL_DESCRIPTORS = ["key"]
+ALL_DESCRIPTORS = NUMERIC_DESCRIPTORS + CATEGORICAL_DESCRIPTORS
+THRESHOLD_GRID = [0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50]
+GLOBAL_THRESHOLD = 0.15
+RANDOM_SEED = 42
+
+
+def build_label_matrix(track_ids, tags_frame, tag_vocabulary):
+    tag_lookup = dict(zip(tags_frame["id"], tags_frame["tags"].fillna("")))
+    tag_to_index = {tag: index for index, tag in enumerate(tag_vocabulary)}
+    label_matrix = np.zeros((len(track_ids), len(tag_vocabulary)), dtype=np.int8)
+
+    for row_index, track_id in enumerate(track_ids):
+        raw_tags = tag_lookup.get(track_id, "")
+        if not raw_tags:
+            continue
+        for tag in raw_tags.split(","):
+            if tag in tag_to_index:
+                label_matrix[row_index, tag_to_index[tag]] = 1
+
+    return label_matrix
+
+
+def get_shared_vocabulary(splits_frame, tags_frame, vocab_size, processed_dir):
+    if vocab_size == 50:
+        shared_path = processed_dir / "shared_vocabulary_50.csv"
+        if shared_path.exists():
+            return pd.read_csv(shared_path)["tag"].tolist()
+
+    shared_train_mask = (
+        (splits_frame["random_split"] == "train")
+        & (splits_frame["artist_split"] == "train")
+    )
+    shared_train_ids = set(splits_frame.loc[shared_train_mask, "id"])
+    filtered_tags = tags_frame[tags_frame["id"].isin(shared_train_ids)]
+
+    tag_counts = {}
+    for raw_tags in filtered_tags["tags"].fillna(""):
+        if not raw_tags:
+            continue
+        for tag in set(raw_tags.split(",")):
+            if tag:
+                tag_counts[tag] = tag_counts.get(tag, 0) + 1
+
+    ranked_tags = sorted(tag_counts.items(), key=lambda item: (-item[1], item[0]))
+    return [tag for tag, _ in ranked_tags[:vocab_size]]
+
+
+def build_preprocessor():
+    numeric_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler()),
+    ])
+    categorical_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+    ])
+    return ColumnTransformer([
+        ("numeric", numeric_pipeline, NUMERIC_DESCRIPTORS),
+        ("categorical", categorical_pipeline, CATEGORICAL_DESCRIPTORS),
+    ])
+
+
+def tune_per_tag_thresholds(y_true, y_scores):
+    num_tags = y_true.shape[1]
+    best_thresholds = np.full(num_tags, GLOBAL_THRESHOLD, dtype=float)
+
+    for tag_index in range(num_tags):
+        best_f1 = -1.0
+        best_cut = GLOBAL_THRESHOLD
+        truth_column = y_true[:, tag_index]
+        score_column = y_scores[:, tag_index]
+
+        for cut in THRESHOLD_GRID:
+            preds = (score_column >= cut).astype(np.int8)
+            true_pos = int(np.sum((preds == 1) & (truth_column == 1)))
+            false_pos = int(np.sum((preds == 1) & (truth_column == 0)))
+            false_neg = int(np.sum((preds == 0) & (truth_column == 1)))
+            denom = 2 * true_pos + false_pos + false_neg
+            f1 = (2 * true_pos / denom) if denom > 0 else 0.0
+            if f1 > best_f1:
+                best_f1 = f1
+                best_cut = cut
+
+        best_thresholds[tag_index] = best_cut
+
+    return best_thresholds
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python audio_comparison.py path/to/id_metadata.csv")
+        sys.exit(1)
+
+    metadata_path = Path(sys.argv[1])
+    repo_root = Path(__file__).resolve().parent
+    processed_dir = repo_root / "data" / "processed"
+    output_dir = repo_root / "results" / "audio"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    metadata_frame = pd.read_csv(metadata_path, sep="\t", dtype={"id": str})
+    complete_count = int(metadata_frame[ALL_DESCRIPTORS].notna().all(axis=1).sum())
+    zero_tempo_count = int((metadata_frame["tempo"] == 0).sum())
+    print(f"Songs with all six descriptors: {complete_count} of {len(metadata_frame)}")
+    print(f"Songs with tempo == 0 (treated as missing): {zero_tempo_count}")
+
+    metadata_frame.loc[metadata_frame["tempo"] == 0, "tempo"] = np.nan
+
+    splits_frame = pd.read_csv(processed_dir / "splits.csv", dtype={"id": str})
+    tags_frame = pd.read_csv(processed_dir / "tags_normalised.csv", dtype={"id": str})
+
+    merged_frame = splits_frame.merge(
+        metadata_frame[["id"] + ALL_DESCRIPTORS],
+        on="id",
+        how="left",
+    )
+
+    sweep_rows = []
+    bootstrap_rows = []
+
+    for vocab_size in [20, 50, 100]:
+        tag_vocabulary = get_shared_vocabulary(
+            splits_frame, tags_frame, vocab_size, processed_dir
+        )
+        label_matrix = build_label_matrix(
+            merged_frame["id"].tolist(), tags_frame, tag_vocabulary
+        )
+
+        for split_name in ["random", "artist"]:
+            split_column = f"{split_name}_split"
+            train_mask = (merged_frame[split_column] == "train").values
+            valid_mask = (merged_frame[split_column] == "valid").values
+            test_mask = (merged_frame[split_column] == "test").values
+
+            preprocessor = build_preprocessor()
+            x_train = preprocessor.fit_transform(merged_frame.loc[train_mask, ALL_DESCRIPTORS])
+            x_valid = preprocessor.transform(merged_frame.loc[valid_mask, ALL_DESCRIPTORS])
+            x_test = preprocessor.transform(merged_frame.loc[test_mask, ALL_DESCRIPTORS])
+
+            y_train = label_matrix[train_mask]
+            y_valid = label_matrix[valid_mask]
+            y_test = label_matrix[test_mask]
+
+            valid_scores = np.zeros((x_valid.shape[0], vocab_size), dtype=float)
+            test_scores = np.zeros((x_test.shape[0], vocab_size), dtype=float)
+
+            for tag_index in range(vocab_size):
+                classifier = LogisticRegression(max_iter=2000, random_state=RANDOM_SEED)
+                classifier.fit(x_train, y_train[:, tag_index])
+                valid_scores[:, tag_index] = classifier.predict_proba(x_valid)[:, 1]
+                test_scores[:, tag_index] = classifier.predict_proba(x_test)[:, 1]
+
+            tuned_thresholds = tune_per_tag_thresholds(y_valid, valid_scores)
+
+            for part_name, y_part, scores_part in [
+                ("valid", y_valid, valid_scores),
+                ("test", y_test, test_scores),
+            ]:
+                global_preds = (scores_part >= GLOBAL_THRESHOLD).astype(np.int8)
+                tuned_preds = (scores_part >= tuned_thresholds[None, :]).astype(np.int8)
+
+                global_report = per_tag_report(y_part, global_preds, tag_vocabulary, scores_part)
+                tuned_report = per_tag_report(y_part, tuned_preds, tag_vocabulary, scores_part)
+
+                for cut_kind, report_frame in [("global", global_report), ("tuned", tuned_report)]:
+                    micro_f1 = float(report_frame.loc[report_frame["tag"] == "micro", "f1"].iloc[0])
+                    macro_f1 = float(report_frame.loc[report_frame["tag"] == "macro", "f1"].iloc[0])
+                    sweep_rows.append({
+                        "split": split_name,
+                        "tags": vocab_size,
+                        "part": part_name,
+                        "cut_kind": cut_kind,
+                        "micro_f1": round(micro_f1, 4),
+                        "macro_f1": round(macro_f1, 4),
+                    })
+
+                if vocab_size == 50:
+                    save_report(
+                        global_report,
+                        output_dir / f"audio_per_tag_n50_{split_name}_{part_name}.csv",
+                    )
+                    save_report(
+                        tuned_report,
+                        output_dir / f"audio_per_tag_n50_{split_name}_{part_name}_tuned.csv",
+                    )
+
+            if vocab_size == 50:
+                valid_artists = merged_frame.loc[valid_mask, "artist"].values
+                valid_global_preds = (valid_scores >= GLOBAL_THRESHOLD).astype(np.int8)
+                zero_baseline = np.zeros_like(valid_global_preds)
+                widening_info = ci_widening(
+                    y_valid, valid_global_preds, zero_baseline, groups=valid_artists
+                )
+                bootstrap_rows.append({"split": split_name, **widening_info})
+
+            print(f"Finished {split_name} split for N={vocab_size}")
+
+    pd.DataFrame(sweep_rows).to_csv(output_dir / "audio_vocabulary_sweep.csv", index=False)
+    pd.DataFrame(bootstrap_rows).to_csv(output_dir / "audio_bootstrap_n50.csv", index=False)
+    print(f"Saved all audio results to {output_dir}")
+
+
+if __name__ == "__main__":
+    main()
