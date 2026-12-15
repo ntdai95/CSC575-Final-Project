@@ -11,17 +11,17 @@ EXAMPLE_TAGS = ["rap", "hip-hop", "death metal", "country", "80s", "shoegaze",
 
 
 @st.cache_resource
-def model():
-    return tagger.load()
+def model(learner, split):
+    return tagger.load(learner, split)
 
 
 @st.cache_data
-def tables():
-    return tagger.thresholds(), tagger.top_terms(), tagger.per_tag_scores()
+def words_for(learner, split, tag):
+    return tagger.top_terms(model(learner, split), tag)
 
 
 @st.cache_data
-def examples():
+def examples(split):
     lyrics_dir = tagger.PROJECT / "music4all-en" / "lyrics"
     information = tagger.PROJECT / "music4all-en" / "id_information.csv"
     if not lyrics_dir.exists() or not information.exists():
@@ -31,7 +31,7 @@ def examples():
     tags_frame = pd.read_csv(tagger.PROCESSED / "tags_normalised.csv", dtype={"id": str})
     names = pd.read_csv(information, sep="\t", dtype={"id": str}).set_index("id")
     # Test rows only, so nothing the demo is asked about was fitted on.
-    held = set(splits[splits["random_split"] == "test"]["id"])
+    held = set(splits[splits[tagger.SPLITS[split]] == "test"]["id"])
     lookup = {}
     for record in tags_frame.itertuples(index=False):
         if record.id in held and isinstance(record.tags, str) and record.tags != "":
@@ -50,34 +50,51 @@ def examples():
     for track_id in picked:
         path = lyrics_dir / (track_id + ".txt")
         if path.exists():
-            chosen[picked[track_id]] = (
-                path.read_text(encoding="utf-8", errors="replace"),
-                sorted(lookup[track_id]),
-            )
+            chosen[picked[track_id]] = path.read_text(encoding="utf-8",
+                                                      errors="replace")
     return chosen
 
 
 st.set_page_config(page_title="Social tags from lyrics", layout="wide")
 st.title("Predicting Social Tags from Song Lyrics")
-bundle = model()
-cuts, terms, scores = tables()
-st.caption(f"Logistic regression on TF-IDF, {bundle['terms']:,} terms, fitted on "
-           f"{bundle['songs']:,} training songs, predicting {len(bundle['tags'])} "
-           f"Last.fm tags. Trained on the random split.")
+one, two = st.columns(2)
+with one:
+    learner = st.selectbox("Model", tagger.LEARNERS, index=1)
 
-ready = examples()
+with two:
+    split = st.selectbox("Split", list(tagger.SPLITS),
+                         format_func=lambda name: {"random": "random",
+                                                   "artist": "by artist"}[name])
+
+if not tagger.ready(learner, split):
+    st.error(f"No trained {learner} for the {split} split yet. "
+             f"Run `python tagger.py` in the demo folder first.")
+    st.stop()
+
+bundle = model(learner, split)
+st.write(f"**One {bundle['learner']} per tag, on TF-IDF word counts.** "
+         f"{bundle['terms']:,} terms, fitted on {bundle['songs']:,} training songs, "
+         f"predicting {len(bundle['tags'])} tags.")
+st.caption("Every song goes into one of three parts: 70 percent the model learns "
+           "from, 15 percent for setting the cut-offs, 15 percent kept back to "
+           "test it on. random shuffles the songs first, so one artist can land "
+           "in the learning part and the test part at once. by artist keeps all "
+           "of an artist's songs in the same part, so every artist it is tested "
+           "on is one it has never seen.")
+
+ready = examples(split)
 left, right = st.columns([3, 2])
 with left:
     st.subheader("A song")
-    actual = []
     start = ""
     if ready:
-        pick = st.selectbox("Pick a held-out song, or clear the box and paste your own",
+        pick = st.selectbox("Pick a song from the test part, which the model has "
+                            "never seen, or clear the box and paste your own",
                             ["(type my own)"] + sorted(ready))
         if pick != "(type my own)":
-            start, actual = ready[pick]
+            start = ready[pick]
     else:
-        st.info("Unzip music4all-en to the repo root to get the held-out examples.")
+        st.info("Unzip music4all-en to the repo root to get the example songs.")
 
     words = st.text_area("Lyrics", value=start, height=320)
 
@@ -87,44 +104,42 @@ with right:
         st.write("Paste some lyrics to see the five tags it scores highest.")
     else:
         found = tagger.rank(bundle, words, limit=5)
-        rows = []
-        for tag, chance in found:
-            tuned = float(cuts.loc[tag, "tuned_cut"])
-            rows.append({
-                "tag": tag,
-                "score": round(chance, 3),
-                "its tuned cut": tuned,
-                "clears it": "yes" if chance >= tuned else "no",
-                "validation F1": scores.loc[tag, "f1"],
-            })
-
-        table = pd.DataFrame(rows)
+        table = pd.DataFrame([{"tag": tag, tagger.HEADING: round(value, 3)}
+                              for tag, value in found])
         st.dataframe(table, hide_index=True, width="stretch")
-        st.bar_chart(table.set_index("tag")["score"])
-        if actual:
-            inside = [t for t in actual if t in bundle["tags"]]
-            hits = [t for t, _ in found if t in actual]
-            st.write(f"Its real tags inside the fifty: {', '.join(inside) or 'none'}")
-            st.write(f"Caught in the top five: {', '.join(hits) or 'none'}")
-            st.caption(f"It carries {len(actual)} tags in all, so most of what a "
-                       f"listener wrote is outside the fifty this model predicts.")
+        st.caption(f"How sure this {bundle['learner']} is that the tag belongs "
+                   f"on this song.")
+        if bundle["calibrated"]:
+            st.caption("The SVM reports a distance from its boundary rather than "
+                       "a chance, so each tag has a sigmoid fitted to its "
+                       "validation distances to put it on the same scale. The "
+                       "order of the five is untouched.")
+        st.bar_chart(table.set_index("tag")[tagger.HEADING])
 
 st.divider()
 st.subheader("The words behind each tag")
-st.caption("The highest weighted terms per tag, from the advanced indicator. None of "
-           "them turned out to be an artist name.")
-choice = st.selectbox("Tag", bundle["tags"])
-seen = terms[terms["tag"] == choice].sort_values("rank")
-one, two = st.columns([2, 1])
-with one:
-    st.dataframe(seen[["rank", "term", "weight"]], hide_index=True,
-                 width="stretch")
+pick_tag, pick_split = st.columns(2)
+with pick_tag:
+    choice = st.selectbox("Tag", bundle["tags"])
 
-with two:
-    st.metric("validation F1", f"{scores.loc[choice, 'f1']:.3f}")
-    st.metric("validation support", int(scores.loc[choice, "support"]))
-    st.metric("tuned cut", f"{float(cuts.loc[choice, 'tuned_cut']):.2f}")
-    st.caption(f"A single cut for every tag would use "
-               f"{float(cuts.loc[choice, 'global_cut']):.2f}, scoring "
-               f"{cuts.loc[choice, 'f1_global']:.3f} against "
-               f"{cuts.loc[choice, 'f1_tuned']:.3f} here.")
+with pick_split:
+    seen = st.selectbox("Split", list(tagger.SPLITS), key="words_split",
+                        format_func=lambda name: {"random": "random",
+                                                  "artist": "by artist"}[name])
+
+st.caption("The ten words each model weights highest for this tag. Weight is how "
+           "hard a word pushes: the higher it is, the more that word raises the "
+           "score. The three learners measure weight differently, so compare which "
+           "words they pick, not how big the numbers are.")
+for column, name in zip(st.columns(len(tagger.LEARNERS)), tagger.LEARNERS):
+    with column:
+        st.markdown(f"**{name}**")
+        if tagger.ready(name, seen):
+            st.dataframe(words_for(name, seen, choice), hide_index=True,
+                         width="stretch")
+        else:
+            st.write("Not trained yet.")
+
+if seen == "random":
+    st.caption("I read all 500 of the logistic regression words, ten for each of "
+               "the fifty tags. None is an artist name.")

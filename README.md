@@ -114,8 +114,9 @@ checked without running anything.
 
 `demo/app.py` is a small Streamlit front end for the presentation, not one of the
 indicators above. It takes the lyrics of a song and shows the five tags the model scores
-highest, next to the tags the song actually carries. The examples it offers come from the
-test split, so nothing it is asked about was trained on.
+highest. Either split and any of the three learners can be chosen, and the examples it
+offers come from the test part of whichever split is selected, so nothing it is asked
+about was trained on.
 
 It reads the cleaning functions straight out of `Objective_3_Tan_Dai_Ngo.ipynb` and the
 settings out of the tables in `data/processed`, so the demo cannot drift away from the
@@ -124,11 +125,16 @@ work it shows. Nothing in it writes to `data/processed` or to the notebooks.
     python demo/tagger.py
     streamlit run demo/app.py --server.address 127.0.0.1
 
-The first command fits the fifty classifiers once and caches them in `demo/model.joblib`,
-which is not worth committing. Give it about twenty minutes, since it reads all 57,966
-training songs off disk, and do it well before you need it. The second opens the page. It
-scores the five tags rather than applying a cut because macro F1 is 0.233 with a tuned
-cut per tag, so a hard threshold prints very little.
+The first command fits fifty classifiers for each learner on each split, three hundred in
+all, and caches them as `demo/model_*.joblib`, which are not worth committing. Give it
+twenty minutes or so, since it reads the training and validation songs of both splits off
+disk, and do it well before you need it. The second opens the page. It scores the five
+tags rather than applying a cut because macro F1 is 0.233 with a tuned cut per tag, so a
+hard threshold prints very little.
+
+All six use TF-IDF. The SVM reports a distance from its boundary rather than a chance, so
+each of its tags carries a sigmoid fitted to the validation distances, which puts it on
+the same nought to one scale as the other two without changing the order.
 
 ### References
 

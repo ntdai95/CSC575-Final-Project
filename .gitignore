@@ -10,6 +10,9 @@ venv/
 # Raw dataset
 music4all-en/
 
+# Demo model caches
+demo/model_*.joblib
+
 # OS files
 .DS_Store
 
