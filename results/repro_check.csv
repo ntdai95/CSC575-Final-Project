@@ -1,0 +1,7 @@
+split,check,matched,of
+random,lyrics F1 per tag at cut 0.15 vs Tan's per_tag_n50,50,50
+random,lyrics tuned cut per tag vs Tan's thresholds file,50,50
+random,audio tuned F1 per tag vs my saved audio csv,50,50
+artist,lyrics F1 per tag at cut 0.15 vs Tan's per_tag_n50,50,50
+artist,lyrics tuned cut per tag vs Tan's thresholds file,50,50
+artist,audio tuned F1 per tag vs my saved audio csv,50,50

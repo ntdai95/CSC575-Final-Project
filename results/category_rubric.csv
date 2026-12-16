@@ -1,101 +1,101 @@
-tag,category,family,rank,in_n50
-rock,genre,rock,1,True
-pop,genre,pop/synth,2,True
-indie,genre,indie/alternative,3,True
-alternative,genre,indie/alternative,4,True
-female vocalists,performer,,5,True
-electronic,genre,electronic/dance,6,True
-indie rock,genre,indie/alternative,7,True
-alternative rock,genre,indie/alternative,8,True
-metal,genre,metal,9,True
-soul,genre,hip-hop/rnb/soul,10,True
-singer-songwriter,performer,,11,True
-british,place,,12,True
-80s,era,,13,True
-folk,genre,roots/jazz/funk,14,True
-classic rock,genre,rock,15,True
-dance,genre,electronic/dance,16,True
-hip-hop,genre,hip-hop/rnb/soul,17,True
-indie pop,genre,indie/alternative,18,True
-rnb,genre,hip-hop/rnb/soul,19,True
-rap,genre,hip-hop/rnb/soul,20,True
-hard rock,genre,rock,21,True
-90s,era,,22,True
-punk,genre,punk/hardcore,23,True
-70s,era,,24,True
-experimental,genre,other,25,True
-post-hardcore,genre,punk/hardcore,26,True
-new wave,genre,pop/synth,27,True
-synthpop,genre,pop/synth,28,True
-acoustic,sound/mood,,29,True
-emo,genre,punk/hardcore,30,True
-progressive rock,genre,rock,31,True
-hardcore,genre,punk/hardcore,32,True
-metalcore,genre,metal,33,True
-post-punk,genre,punk/hardcore,34,True
-pop punk,genre,punk/hardcore,35,True
-60s,era,,36,True
-heavy metal,genre,metal,37,True
-punk rock,genre,punk/hardcore,38,True
-death metal,genre,metal,39,True
-country,genre,roots/jazz/funk,40,True
-dream pop,genre,indie/alternative,41,True
-jazz,genre,roots/jazz/funk,42,True
-cover,non-musical,,43,True
-psychedelic,genre,rock,44,True
-pop rock,genre,rock,45,True
-lo-fi,sound/mood,,46,True
-fip,non-musical,,47,True
-funk,genre,roots/jazz/funk,48,True
-shoegaze,genre,indie/alternative,49,True
-progressive metal,genre,metal,50,True
-2018,era,,51,False
-blues,genre,roots/jazz/funk,52,False
-britpop,genre,indie/alternative,53,False
-ambient,genre,electronic/dance,54,False
-soundtrack,non-musical,,55,False
-american,place,,56,False
-love,theme,,57,False
-electropop,genre,pop/synth,58,False
-thrash metal,genre,metal,59,False
-chillout,sound/mood,,60,False
-oldies,era,,61,False
-alternative metal,genre,metal,62,False
-melodic death metal,genre,metal,63,False
-screamo,genre,punk/hardcore,64,False
-grunge,genre,rock,65,False
-industrial,genre,electronic/dance,66,False
-psychedelic rock,genre,rock,67,False
-australian,place,,68,False
-2017,era,,69,False
-gothic metal,genre,metal,70,False
-house,genre,electronic/dance,71,False
-symphonic metal,genre,metal,72,False
-black metal,genre,metal,73,False
-canadian,place,,74,False
-doom metal,genre,metal,75,False
-disco,genre,electronic/dance,76,False
-swedish,place,,77,False
-garage rock,genre,rock,78,False
-trip-hop,genre,electronic/dance,79,False
-mellow,sound/mood,,80,False
-blues rock,genre,rock,81,False
-power metal,genre,metal,82,False
-trap,genre,hip-hop/rnb/soul,83,False
-piano,sound/mood,,84,False
-male vocalists,performer,,85,False
-female fronted metal,performer,,86,False
-reggae,genre,roots/jazz/funk,87,False
-2019,era,,88,False
-nu metal,genre,metal,89,False
-folk rock,genre,rock,90,False
-indie folk,genre,indie/alternative,91,False
-2015,era,,92,False
-downtempo,genre,electronic/dance,93,False
-electro,genre,electronic/dance,94,False
-10s,era,,95,False
-ballad,sound/mood,,96,False
-irish,place,,97,False
-2014,era,,98,False
-female vocalist,performer,,99,False
-2016,era,,100,False
+rank,tag,category,family,borderline,reason,in_n50
+1,rock,genre,rock,False,a named style in the rock family,True
+2,pop,genre,pop/synth,False,a named style in the pop / synth-pop family,True
+3,indie,genre,indie/alternative,True,BORDERLINE: describes a scene as well as a sound; treated as a genre label,True
+4,alternative,genre,indie/alternative,True,BORDERLINE: a broad umbrella label; treated as a genre label,True
+5,female vocalists,performer,,True,"BORDERLINE: describes the singer's gender, not the music, so performer",True
+6,electronic,genre,electronic/dance,False,a named style in the electronic / dance family,True
+7,indie rock,genre,indie/alternative,False,a named style from the indie / alternative scene,True
+8,alternative rock,genre,indie/alternative,False,a named style from the indie / alternative scene,True
+9,metal,genre,metal,False,a named style in the metal family,True
+10,soul,genre,hip-hop/rnb/soul,False,a named style in the hip-hop / R&B / soul family,True
+11,singer-songwriter,performer,,True,"BORDERLINE: it is a role (writes and performs own songs) more than a sound, so filed as performer",True
+12,british,place,,False,"names a country or nationality, so it describes WHERE the artist is from",True
+13,80s,era,,False,"names a decade or release year, so it describes WHEN the music is from",True
+14,folk,genre,roots/jazz/funk,False,"a named style from roots, jazz, blues or funk traditions",True
+15,classic rock,genre,rock,False,a named style in the rock family,True
+16,dance,genre,electronic/dance,True,"BORDERLINE: could be a feel, but 'dance' is used as a genre label, so genre (electronic/dance)",True
+17,hip-hop,genre,hip-hop/rnb/soul,False,a named style in the hip-hop / R&B / soul family,True
+18,indie pop,genre,indie/alternative,False,a named style from the indie / alternative scene,True
+19,rnb,genre,hip-hop/rnb/soul,False,a named style in the hip-hop / R&B / soul family,True
+20,rap,genre,hip-hop/rnb/soul,False,a named style in the hip-hop / R&B / soul family,True
+21,hard rock,genre,rock,False,a named style in the rock family,True
+22,90s,era,,False,"names a decade or release year, so it describes WHEN the music is from",True
+23,punk,genre,punk/hardcore,False,a named style in the punk / hardcore / emo family,True
+24,70s,era,,False,"names a decade or release year, so it describes WHEN the music is from",True
+25,experimental,genre,other,True,"BORDERLINE: a broad label with no single sound; genre, family 'other'",True
+26,post-hardcore,genre,punk/hardcore,False,a named style in the punk / hardcore / emo family,True
+27,new wave,genre,pop/synth,False,"a named style, filed under pop/synth (it overlaps with post-punk and electronic)",True
+28,synthpop,genre,pop/synth,False,a named style in the pop / synth-pop family,True
+29,acoustic,sound/mood,,False,"describes instrumentation (unplugged), so sound/mood",True
+30,emo,genre,punk/hardcore,False,"a named style, filed under punk/hardcore",True
+31,progressive rock,genre,rock,False,a named style in the rock family,True
+32,hardcore,genre,punk/hardcore,False,a named style in the punk / hardcore / emo family,True
+33,metalcore,genre,metal,False,a named style in the metal family,True
+34,post-punk,genre,punk/hardcore,False,"a named style, so punk/hardcore",True
+35,pop punk,genre,punk/hardcore,False,"a named style, so punk/hardcore (could also be pop)",True
+36,60s,era,,False,"names a decade or release year, so it describes WHEN the music is from",True
+37,heavy metal,genre,metal,False,a named style in the metal family,True
+38,punk rock,genre,punk/hardcore,False,a named style in the punk / hardcore / emo family,True
+39,death metal,genre,metal,False,a named style in the metal family,True
+40,country,genre,roots/jazz/funk,False,"a named style from roots, jazz, blues or funk traditions",True
+41,dream pop,genre,indie/alternative,False,a named style from the indie / alternative scene,True
+42,jazz,genre,roots/jazz/funk,False,"a named style from roots, jazz, blues or funk traditions",True
+43,cover,non-musical,,False,"says the song is a cover version, which is about the recording and not its sound",True
+44,psychedelic,genre,rock,False,"a named style, so genre (rock family)",True
+45,pop rock,genre,rock,False,"a named style, filed under rock",True
+46,lo-fi,sound/mood,,True,BORDERLINE: a production style (rough recording) that is also used as a genre name; filed as sound/mood,True
+47,fip,non-musical,,False,"FIP is a French radio station, so the tag is about where it was played",True
+48,funk,genre,roots/jazz/funk,False,"a named style, filed under roots/jazz/funk",True
+49,shoegaze,genre,indie/alternative,False,a named style from the indie / alternative scene,True
+50,progressive metal,genre,metal,False,a named style in the metal family,True
+51,2018,era,,True,"BORDERLINE: a release year, so era (it says when, not what it sounds like)",False
+52,blues,genre,roots/jazz/funk,False,"a named style from roots, jazz, blues or funk traditions",False
+53,britpop,genre,indie/alternative,False,"a named 90s British indie style, filed under indie/alternative (could also be place or era)",False
+54,ambient,genre,electronic/dance,True,"BORDERLINE: could be sound/mood, but it is a recognised genre, so genre (electronic/dance)",False
+55,soundtrack,non-musical,,False,"says where the song is used (film / TV), not how it sounds",False
+56,american,place,,False,"names a country or nationality, so it describes WHERE the artist is from",False
+57,love,theme,,False,"a lyrical topic, so it gets its own 'theme' category (only one tag, so treat as an anecdote)",False
+58,electropop,genre,pop/synth,False,a named style in the pop / synth-pop family,False
+59,thrash metal,genre,metal,False,a named style in the metal family,False
+60,chillout,sound/mood,,False,"describes a relaxed mood / listening use, so sound/mood",False
+61,oldies,era,,True,"BORDERLINE: means old songs in general, so era",False
+62,alternative metal,genre,metal,False,a named style in the metal family,False
+63,melodic death metal,genre,metal,False,a named style in the metal family,False
+64,screamo,genre,punk/hardcore,False,a named style in the punk / hardcore / emo family,False
+65,grunge,genre,rock,False,"a named style, filed under rock",False
+66,industrial,genre,electronic/dance,False,"a named style, filed with electronic/dance (industrial metal is under metal)",False
+67,psychedelic rock,genre,rock,False,a named style in the rock family,False
+68,australian,place,,False,"names a country or nationality, so it describes WHERE the artist is from",False
+69,2017,era,,True,"BORDERLINE: a release year, so era (it says when, not what it sounds like)",False
+70,gothic metal,genre,metal,False,a named style in the metal family,False
+71,house,genre,electronic/dance,False,a named style in the electronic / dance family,False
+72,symphonic metal,genre,metal,False,a named style in the metal family,False
+73,black metal,genre,metal,False,a named style in the metal family,False
+74,canadian,place,,False,"names a country or nationality, so it describes WHERE the artist is from",False
+75,doom metal,genre,metal,False,a named style in the metal family,False
+76,disco,genre,electronic/dance,False,"a named dance style, so electronic/dance",False
+77,swedish,place,,False,"names a country or nationality, so it describes WHERE the artist is from",False
+78,garage rock,genre,rock,False,a named style in the rock family,False
+79,trip-hop,genre,electronic/dance,False,"a named style that blends hip-hop and electronic, filed under electronic/dance",False
+80,mellow,sound/mood,,False,"describes the mood, so sound/mood",False
+81,blues rock,genre,rock,False,a named style in the rock family,False
+82,power metal,genre,metal,False,a named style in the metal family,False
+83,trap,genre,hip-hop/rnb/soul,False,"a hip-hop subgenre, so hip-hop/rnb/soul",False
+84,piano,sound/mood,,False,"describes the instrument, so sound/mood",False
+85,male vocalists,performer,,False,"describes the singer, so performer",False
+86,female fronted metal,performer,,True,"BORDERLINE: a metal subgenre defined by the vocalist, so performer (could also be genre/metal)",False
+87,reggae,genre,roots/jazz/funk,False,"a named style, filed under roots/jazz/funk",False
+88,2019,era,,True,"BORDERLINE: a release year, so era (it says when, not what it sounds like)",False
+89,nu metal,genre,metal,False,a named style in the metal family,False
+90,folk rock,genre,rock,False,a named style in the rock family,False
+91,indie folk,genre,indie/alternative,False,a named style from the indie / alternative scene,False
+92,2015,era,,True,"BORDERLINE: a release year, so era (it says when, not what it sounds like)",False
+93,downtempo,genre,electronic/dance,False,"a recognised electronic genre, so genre",False
+94,electro,genre,electronic/dance,False,a named style in the electronic / dance family,False
+95,10s,era,,False,"a decade, so era",False
+96,ballad,sound/mood,,True,BORDERLINE: a song form (slow and emotional) more than a genre family; filed as sound/mood,False
+97,irish,place,,False,"names a country or nationality, so it describes WHERE the artist is from",False
+98,2014,era,,True,"BORDERLINE: a release year, so era (it says when, not what it sounds like)",False
+99,female vocalist,performer,,True,BORDERLINE: same idea as 'female vocalists' (a duplicate spelling in the data),False
+100,2016,era,,True,"BORDERLINE: a release year, so era (it says when, not what it sounds like)",False
