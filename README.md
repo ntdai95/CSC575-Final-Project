@@ -1,6 +1,265 @@
-# Predicting Social Tags from Song Lyrics (CSC 575, DP1_A)
+# Predicting Social Tags from Song Lyrics
 
-Predicting the tags a listener would attach to a song from its lyrics alone.
+![Tests](https://github.com/ntdai95/CSC575-Final-Project/actions/workflows/tests.yml/badge.svg)
+
+This project was completed by a team of two for Music Retrieval Techniques (CSC 575) at the
+University of Victoria. I built the lyrics and tag pipeline, the features, the three
+classifiers, and the vocabulary and threshold study. Maki Akinkunmi built the evaluation
+module, the audio descriptor comparison, and the error analysis.
+
+- Trained 50 binary classifiers per configuration over 84,103 song lyrics, comparing Naive
+  Bayes, logistic regression and a linear SVM on TF-IDF and bag of words at 20, 50 and 100
+  tag vocabularies.
+- Traced a near total failure of micro F1 0.067 to the default 0.5 decision threshold rather
+  than the model, then tuned one cut per tag and lifted macro F1 from 0.169 to 0.233 across
+  44 of 50 tags.
+- Built an artist-disjoint split holding out 1,723 unseen artists, which cost only 0.011 micro
+  F1 and showed the models keyed on vocabulary rather than on artist identity.
+
+[**Final Report (PDF)**](papers/Final%20Report.pdf)
+
+```bash
+pip install -r requirements.txt
+python test_evaluation.py     # the evaluation checks run on their own, no data download
+python embeddings_baseline.py # the transformer baseline, needs music4all-en/ at the repo root
+```
+
+---
+
+## Headline result
+
+Which of the tags a listener attaches to a song can be recovered from the words of that song
+alone, and how far does the answer depend on how many tags you ask for? The data is
+Music4All-EN: 84,103 tracks, 11,877 artists and 14,126 distinct tags once normalised. Each tag
+gets its own binary classifier, so a song can carry any number of them, and everything is
+scored at vocabularies of 20, 50 and 100 tags on two splits, an ordinary random one and an
+artist-disjoint one that puts no artist on both sides.
+
+Validation scores at 50 tags. The two reference rows are the baselines the project set out to
+beat, and each model sits at the cut that is best for it.
+
+| Features | Model | Micro F1, random | Micro F1, artist-disjoint |
+|---|---|---:|---:|
+| Bag of words | Naive Bayes (reference) | 0.260 | 0.239 |
+| TF-IDF | Naive Bayes (reference) | 0.273 | 0.267 |
+| TF-IDF | Linear SVM | 0.285 | 0.262 |
+| TF-IDF | Logistic regression | **0.320** | **0.309** |
+| MiniLM embeddings | Logistic regression | 0.315 | 0.308 |
+| 22 line statistics | Logistic regression | 0.257 | 0.250 |
+
+How many tags you ask for moves the score far more than which learner you pick. Logistic
+regression on TF-IDF, random split:
+
+| Tags | Smallest support | Micro F1 | Macro F1 |
+|---:|---:|---:|---:|
+| 20 | 1,509 | 0.359 | 0.308 |
+| 50 | 641 | 0.320 | 0.169 |
+| 100 | 238 | 0.298 | 0.103 |
+
+---
+
+## What the experiments showed
+
+**The decision threshold matters more than the model.** Logistic regression on TF-IDF scores a
+micro F1 of 0.067 at the scikit-learn default cut of 0.5 and 0.320 at a cut of 0.15, from the
+same fitted model. Tuning one cut per tag on validation then lifts macro F1 from 0.169 to 0.233
+on the random split and from 0.149 to 0.219 on the artist-disjoint one, improving 44 and 43 of
+the 50 tags. Across both splits and all three vocabulary sizes the spread between the three
+learners never reaches 0.05 micro F1, so the first comparison the project ran was reading a
+threshold artefact rather than a difference between models.
+
+**The models learn vocabulary rather than artists.** The artist-disjoint split holds out 1,723
+artists whose songs appear nowhere in training, and costs the best model 0.011 micro F1, 0.320
+against 0.309. That holds partly because the tag list is filtered first: any tag carried by at
+least 20 songs where a single artist accounts for more than half of them is dropped as
+artist-dominated, and together with hand-written listener tags such as `seen live` and `albums i
+own` that takes 239 tags out before any model is fitted. A second check reached the same place
+from another direction, finding no artist name among the 500 top-weighted terms across the 50
+tags.
+
+**A sentence-embedding model matches the bag of words rather than beating it.** MiniLM-L6-v2
+embeddings, 384 dimensions against 53,828 TF-IDF terms, reach micro F1 0.315 on the random split
+and 0.308 on the artist-disjoint one, each at its own best cut, against 0.320 and 0.309 for
+TF-IDF. At the shared cut of 0.15 the embeddings do look better on macro F1, 0.188 against 0.169
+and 0.170 against 0.149, but that gap is calibration and not representation: give every tag its
+own cut and the two land within 0.005 of each other, 0.228 against 0.233 and 0.216 against
+0.219. The embeddings take 15 of the 50 tags on the random split and 22 on the artist-disjoint
+one, with no tilt towards the rare tags a richer representation was meant to help. Reading only
+the first 256 tokens truncates 54 percent of the songs, which is the fair objection to the
+comparison, though the median song keeps 93 percent of its words.
+
+**Tag noise sets the ceiling, not the classifier.** 13,841 of the 14,126 distinct tags carry
+fewer than 100 songs. Macro F1 falls by a factor of three between 20 and 100 tags while micro F1
+moves 0.06, so most of what a longer tag list adds is tags with too little signal to learn.
+
+**Structure does not substitute for words.** The 22 line statistics from Mayer et al. [4], which
+count words per line, characters per word and the ratio between them, reach 0.257 micro F1
+against 0.320 for the 53,828 TF-IDF terms, and beat TF-IDF on 2 of the 19 rare tags.
+
+**Six audio descriptors recover most of the lyrics score.** Logistic regression on the six
+Spotify descriptors reaches micro F1 0.274 and 0.275, which is 86 and 89 percent of what the
+lyrics models manage, and it wins on the tags that describe how a record sounds rather than what
+it says.
+
+**Naive Bayes scales linearly and the linear SVM does not.** Training time against data size
+fits a power law with slope 0.96 to 1.07 for Naive Bayes and 1.58 to 1.72 for the SVM, measured
+at 10, 25, 50 and 100 percent of the training rows.
+
+### Figures
+
+Per-tag F1 at 50 tags on the artist-disjoint split, lyrics against audio. Lyrics win on 35 of
+the 50 tags, and the ones audio takes cluster on how a record sounds.
+
+![Per-tag F1, lyrics against audio](figs/per_tag_f1.png)
+
+F1 against how common a tag is, coloured by hand-assigned category. The relationship with
+prevalence is strong but not the whole story: `rap` and `hip-hop` sit far above the trend and
+`acoustic` and `lo-fi` far below it.
+
+![F1 against tag prevalence](figs/f1_vs_prevalence.png)
+
+Tag frequency over the whole subset, which is where the 100-song cutoff comes from.
+
+![Tag frequency](data/processed/tag_frequency.png)
+
+---
+
+## How it works
+
+- lyrics are cleaned, blank lines stripped and exact duplicates dropped, then tags are
+  normalised and filtered against an exclusion list that catches both tags describing the
+  listener and tags one artist dominates
+- two seeded 70/15/15 splits are built, random and artist-disjoint, and both draw on one
+  shared vocabulary, so the feature space never changes between them
+- features are bag of words or TF-IDF, with `min_df`, `max_df` and the n-gram range swept on
+  validation
+- one binary classifier per tag, from Naive Bayes, logistic regression and a linear SVM
+- scoring is per-tag precision, recall, F1, support and average precision, with micro and
+  macro means and a 95 percent bootstrap interval on the difference between any two models,
+  optionally clustered on artist so that songs by the same artist are resampled together
+
+---
+
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `Objective_1_Tan_Dai_Ngo.ipynb` | lyrics and tag pipeline, both splits, the shared vocabulary |
+| `Objective_2_Tan_Dai_Ngo.ipynb` | features, the three classifiers, timing and line statistics |
+| `Objective_3_Tan_Dai_Ngo.ipynb` | vocabulary sweep, per-tag thresholds, top-weighted terms |
+| `embeddings_baseline.py` | the MiniLM sentence-embedding baseline on the same splits and tags |
+| `evaluation.py` | per-tag scoring, micro and macro means, bootstrap intervals |
+| `test_evaluation.py` | checks the metrics against scikit-learn and the intervals against known behaviour |
+| `audio_comparison.py` | the six Spotify descriptors trained and scored on the same splits |
+| `lyrics_vs_audio.py` | the two sources compared tag by tag |
+| `categories_and_figures.py` | the category rubric and both figures |
+| `demo/` | Streamlit front end and the model cache it builds |
+| `data/processed/` | every table the notebooks write, committed so the results can be checked without running anything |
+| `results/` | the audio comparison and the category tables |
+
+Tests run on their own, with no data download:
+
+    python test_evaluation.py
+
+---
+
+## Tech stack
+
+Python 3.11, NumPy, pandas, scikit-learn, Hugging Face Transformers, PyTorch, matplotlib,
+Streamlit, joblib, Jupyter.
+
+---
+
+## Installing and Running
+
+Python 3.11, which is what the notebooks were run under. From the repo root:
+
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+
+On macOS or Linux the second line is `source .venv/bin/activate`.
+
+Then unzip Music4All-EN so that `music4all-en/lyrics` and the five CSVs sit at the repo
+root. The subset is not in version control, since it is 84,103 songs.
+
+The three notebooks run top to bottom and have to run in order, because objective 1
+writes the splits and the tag vocabulary that the other two read out of `data/processed`.
+Every table they produce is already committed, so the figures in the report can be
+checked without running anything.
+
+---
+
+## Demo
+
+`demo/app.py` is a small Streamlit front end for the presentation, not one of the
+indicators above. It takes the lyrics of a song and shows the five tags the model scores
+highest. Either split and any of the three learners can be chosen, and the examples it
+offers come from the test part of whichever split is selected, so nothing it is asked
+about was trained on.
+
+Both screenshots below are the running app.
+
+```bash
+python demo/tagger.py
+streamlit run demo/app.py --server.address 127.0.0.1
+```
+
+### Scoring a song the model has never seen
+
+![Scoring a song](docs/demo/01_predict.png)
+
+*Arch Enemy, Bury Me an Angel, held out of training on the random split. The five tags the
+logistic regression scores highest are metal, heavy metal, alternative, death metal and
+rock. The song's own tag is death metal, which lands fourth of fifty.*
+
+### The words behind each tag
+
+![The words behind each tag](docs/demo/02_terms.png)
+
+*The ten terms each of the three learners weights most heavily for a tag, side by side.
+This is the view that made the artist-name check easy to read: the models key on words
+like `guitar` and `gonna try`, not on who recorded the song.*
+
+It reads the cleaning functions straight out of `Objective_3_Tan_Dai_Ngo.ipynb` and the
+settings out of the tables in `data/processed`, so the demo cannot drift away from the
+work it shows. Nothing in it writes to `data/processed` or to the notebooks.
+
+    python demo/tagger.py
+    streamlit run demo/app.py --server.address 127.0.0.1
+
+The first command fits fifty classifiers for each learner on each split, three hundred in
+all, and caches them as `demo/model_*.joblib`, which are not worth committing. Give it
+twenty minutes or so, since it reads the training and validation songs of both splits off
+disk, and do it well before you need it. The second opens the page. It scores the five
+tags rather than applying a cut because macro F1 is 0.233 with a tuned cut per tag, so a
+hard threshold prints very little.
+
+All six use TF-IDF. The SVM reports a distance from its boundary rather than a chance, so
+each of its tags carries a sigmoid fitted to the validation distances, which puts it on
+the same nought to one scale as the other two without changing the order.
+
+---
+
+## Limitations
+
+- Every score in this README is on validation. The per-tag cuts were chosen on validation
+  too, so the tuned numbers are the optimistic end of the range. Only the audio baseline was
+  also scored on the held-back test part, where it moved by at most 0.003.
+- One seed and one split of each kind, so the bootstrap intervals describe resampling the
+  held-out songs rather than the variation that comes from refitting.
+- Additive smoothing was held at one throughout. A diagnostic run at 0.01 lifted Naive Bayes
+  to a micro F1 of 0.302, so the comparison between the three learners is not airtight until
+  all three are tuned on equal terms.
+- The embedding baseline reads the first 256 word pieces of a song, which is the sequence
+  length this checkpoint was trained at. More than half of the songs are longer than that,
+  though the cut typically removes under a tenth of a median song.
+- The subset ships no audio, so the audio side is six Spotify descriptors rather than
+  anything computed from a waveform.
+- The fifty tags were chosen by how many training songs carry them, which favours neither
+  lyrics nor audio but does leave the rare half of the tag list untested.
+
+---
 
 ## Project Design Specification
 
@@ -92,51 +351,9 @@ above and the presentation are shared. Stretch items if the schedule holds: clas
 a sentence-embedding comparison, and words-per-minute from the `duration_ms` field. The subset
 ships no audio, so spectrogram work is out of scope.
 
-### Installing and Running
+---
 
-Python 3.11, which is what the notebooks were run under. From the repo root:
-
-    python -m venv .venv
-    .venv\Scripts\activate
-    pip install -r requirements.txt
-
-On macOS or Linux the second line is `source .venv/bin/activate`.
-
-Then unzip Music4All-EN so that `music4all-en/lyrics` and the five CSVs sit at the repo
-root. The subset is not in version control, since it is 84,103 songs.
-
-The three notebooks run top to bottom and have to run in order, because objective 1
-writes the splits and the tag vocabulary that the other two read out of `data/processed`.
-Every table they produce is already committed, so the figures in the report can be
-checked without running anything.
-
-### Demo
-
-`demo/app.py` is a small Streamlit front end for the presentation, not one of the
-indicators above. It takes the lyrics of a song and shows the five tags the model scores
-highest. Either split and any of the three learners can be chosen, and the examples it
-offers come from the test part of whichever split is selected, so nothing it is asked
-about was trained on.
-
-It reads the cleaning functions straight out of `Objective_3_Tan_Dai_Ngo.ipynb` and the
-settings out of the tables in `data/processed`, so the demo cannot drift away from the
-work it shows. Nothing in it writes to `data/processed` or to the notebooks.
-
-    python demo/tagger.py
-    streamlit run demo/app.py --server.address 127.0.0.1
-
-The first command fits fifty classifiers for each learner on each split, three hundred in
-all, and caches them as `demo/model_*.joblib`, which are not worth committing. Give it
-twenty minutes or so, since it reads the training and validation songs of both splits off
-disk, and do it well before you need it. The second opens the page. It scores the five
-tags rather than applying a cut because macro F1 is 0.233 with a tuned cut per tag, so a
-hard threshold prints very little.
-
-All six use TF-IDF. The SVM reports a distance from its boundary rather than a chance, so
-each of its tags carries a sigmoid fitted to the validation distances, which puts it on
-the same nought to one scale as the other two without changing the order.
-
-### References
+## References
 
 [1] X. Hu and J. S. Downie, "When lyrics outperform audio for music mood classification: a feature analysis," ISMIR, Utrecht, 2010, pp. 619-624.
 
