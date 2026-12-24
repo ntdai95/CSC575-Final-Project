@@ -25,7 +25,7 @@ python embeddings_baseline.py # the transformer baseline, needs music4all-en/ at
 
 Which of the tags a listener attaches to a song can be recovered from the words of that song
 alone, and how far does the answer depend on how many tags you ask for? The data is
-Music4All-EN: 84,103 tracks, 11,877 artists and 14,126 distinct tags once normalised. Each tag
+Music4All-EN: 84,103 tracks, 11,877 artists and 14,126 distinct tags once normalized. Each tag
 gets its own binary classifier, so a song can carry any number of them, and everything is
 scored at vocabularies of 20, 50 and 100 tags on two splits, an ordinary random one and an
 artist-disjoint one that puts no artist on both sides.
@@ -122,7 +122,7 @@ Tag frequency over the whole subset, which is where the 100-song cutoff comes fr
 ## How it works
 
 - lyrics are cleaned, blank lines stripped and exact duplicates dropped, then tags are
-  normalised and filtered against an exclusion list that catches both tags describing the
+  normalized and filtered against an exclusion list that catches both tags describing the
   listener and tags one artist dominates
 - two seeded 70/15/15 splits are built, random and artist-disjoint, and both draw on one
   shared vocabulary, so the feature space never changes between them
