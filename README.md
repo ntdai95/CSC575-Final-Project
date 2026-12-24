@@ -7,14 +7,9 @@ University of Victoria. I built the lyrics and tag pipeline, the features, the t
 classifiers, and the vocabulary and threshold study. Maki Akinkunmi built the evaluation
 module, the audio descriptor comparison, and the error analysis.
 
-- Trained 50 binary classifiers per configuration over 84,103 song lyrics, comparing Naive
-  Bayes, logistic regression and a linear SVM on TF-IDF and bag of words at 20, 50 and 100
-  tag vocabularies.
-- Traced a near total failure of micro F1 0.067 to the default 0.5 decision threshold rather
-  than the model, then tuned one cut per tag and lifted macro F1 from 0.169 to 0.233 across
-  44 of 50 tags.
-- Built an artist-disjoint split holding out 1,723 unseen artists, which cost only 0.011 micro
-  F1 and showed the models keyed on vocabulary rather than on artist identity.
+- Trained one classifier per tag over 84,103 song lyrics, reaching micro F1 0.320 across 50 social tags.
+- Held out 1,723 artists so none spanned the split, which cost only 0.011 micro F1 and showed little artist leakage.
+- Measured a MiniLM embedding baseline that tied TF-IDF at micro F1 0.315, showing tag noise set the ceiling.
 
 [**Final Report (PDF)**](papers/Final%20Report.pdf)
 
