@@ -303,7 +303,7 @@ vocabulary size varies.
 - Objective: Music4All lyrics and tag pipeline (Oct 30)
   - (basic) load the five CSVs and the 84,103 lyrics files, reconcile the row counts
   - (basic) clean lyrics, strip blank lines, drop exact duplicates
-  - (expected) normalise tags, apply the exclusion list, build the target matrix
+  - (expected) normalize tags, apply the exclusion list, build the target matrix
   - (expected) build both splits, pick the shared vocabulary, report per-tag counts
   - (advanced) compare the splits on artist coverage and lost test positives
 - Objective: Features and the three classifiers (Nov 20)
@@ -330,7 +330,7 @@ vocabulary size varies.
   - (advanced) check how much the interval widens when clustered on artist
 - Objective: Audio descriptor comparison (Nov 27)
   - (basic) load the six Spotify descriptors, report how many songs have all six
-  - (basic) one-hot encode key, standardise the rest, impute the median
+  - (basic) one-hot encode key, standardize the rest, impute the median
   - (expected) train logistic regression on the same splits, produce the per-tag table
   - (expected) compare against the lyrics models tag by tag
   - (advanced) write the category rubric, annotate `N` = 100, score by category
